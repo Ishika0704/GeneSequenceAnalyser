@@ -1,6 +1,7 @@
 # sequence_analyzer.py
 
 # Step 1: Import necessary libraries
+!pip install biopython
 import os
 from Bio import Entrez, SeqIO
 from Bio.Seq import Seq
@@ -14,8 +15,23 @@ def calculate_gc_content(sequence):
     Calculates the GC content of a given DNA sequence.
     GC content is the percentage of Guanine (G) and Cytosine (C) bases.
     """
-    # This is a placeholder for the GC calculation logic.
-    pass
+    # Step 2: Calculate GC Content
+    # First count the number of 'G' in the sequence
+    g_count = sequence.count("G")
+    # Count the number of 'C' in the sequence
+    c_count = sequence.count("C")
+    # The total GC count is the sum of both G and C
+    gc_count = g_count + c_count
+    # Find the total length of the sequence
+    total_len=len(sequence)
+
+    # We add a check for when the sequence is empty
+    if total_len==0:
+        return 0.0
+    #The GC percent = (GC content/total length)*100
+    gc_percent = (gc_count/total_len)*100
+
+    return gc_percent
 
 def translate_sequence(sequence):
     """
@@ -53,8 +69,9 @@ def fetch_and_analyze(gene_ids):
         print(f"Sequence: {record.seq[:60]}...") # Print first 60 characters
         print(f"Length: {len(record.seq)} bp")
 
-        # Now we'll call our (currently placeholder) analysis functions
-        # calculate_gc_content(record.seq)
+        # Now we'll call our calculate_gc_content analysis functions
+        gc_content=calculate_gc_content(record.seq)
+        print(f"GC Content: {gc_content:.2f}%")
         # translate_sequence(record.seq)
 
     # It's important to close the handle to NCBI when you're done with it.
@@ -72,4 +89,5 @@ if __name__ == "__main__":
     print("Starting sequence analysis...")
     fetch_and_analyze(sample_accession_ids)
     print("Analysis complete.")
+
 
